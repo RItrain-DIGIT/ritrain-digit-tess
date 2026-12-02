@@ -37,6 +37,8 @@ $footer-border: transparent;
 $footer-text: $dark-color;
 $footer-border-radius: 50px;
 $footer-padding-top: 30px;
+$footer-border-top: 3px solid rgb(0, 159, 227); // Cyan #009FE3
+$footer-border-top: 3px solid rgb(49, 39, 131); // Dark blue #312783
 
 //////////////////////////////
 // Bootstrap variable tweaks
@@ -221,4 +223,8 @@ $badge-bg: $accent-color;
 
 .unified-header .navbar-brand img {
   max-height: 80px !important;
+}
+
+.footer {
+  border-top: $footer-border-top;
 }
