@@ -117,7 +117,7 @@ default: &default
          icon: egi/ritrain-digit-logo-short.png
          title: "Website"
          new_tab: true
-       - url: https://www.egi.eu/project/ritrain-digit
+       - url: https://www.egi.eu/article/open-call-for-training-content-providers-and-mobility-host-organizations-ritrain-digit
          icon: egi/call.png
          title: "Call for Providers"
          new_tab: true
@@ -142,7 +142,7 @@ default: &default
     directory_tabs: ['trainers', 'content_providers', 'nodes', 'spaces']
     # The order in with the 'about us' tabs appear
     about_us_tab_order: ['contact', 'team', 'funding', 'acknowledgements']
-    n_provider_ids: 5
+    n_provider_ids: 7
     calendar_event_maxlength: 5
     content_provider_grid_long: true # true for full width in grid, false for short
     show_provider_logo_in_event: false
@@ -169,7 +169,7 @@ default: &default
     content_providers: true
     sources: true
     nodes: false
-    spaces: false
+    spaces: true
 
     # Resources' features
     subscription: true
