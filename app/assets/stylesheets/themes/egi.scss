@@ -43,6 +43,10 @@ $navbar-default-link-active-color: $white;
   background-color: $secondary-color;
 }
 
+.navbar-default {
+  border-top: 3px solid rgb(49, 39, 131);
+}
+
 .unified-header .navbar-brand img {
   $ritd-navbar-img-margin: 4px;
   // override !important style from modern_base
