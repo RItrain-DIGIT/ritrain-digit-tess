@@ -17,8 +17,8 @@ en:
       short: Workflows
       long: Workflows
     collections:
-      short: Collections
-      long: Collections
+      short: Mobility
+      long: Mobility Programme
     trainers:
       short: Trainers
       long: Trainers
@@ -514,7 +514,7 @@ en:
       Explore the registry to discover a wide range of learning resources, including courses, events, videos, learning pathways, and more...<br>
       Access resources spanning diverse areas, skill levels, and area of expertise, supporting the use of computational approaches, <br>data-driven methods, and digital technologies, including AI.
     search_placeholder: >
-      Search in the Registry...
+      Search in the Portal...
     catalogue:
       title: Browse the catalogue
       link_text: Start browsing
