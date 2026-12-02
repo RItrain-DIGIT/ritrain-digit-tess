@@ -117,7 +117,7 @@ default: &default
          icon: egi/ritrain-digit-logo-short.png
          title: "Website"
          new_tab: true
-       - url: https://www.egi.eu/project/ritrain-digit
+       - url: https://www.egi.eu/article/open-call-for-training-content-providers-and-mobility-host-organizations-ritrain-digit
          icon: egi/call.png
          title: "Call for Providers"
          new_tab: true
