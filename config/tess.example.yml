@@ -169,7 +169,7 @@ default: &default
     content_providers: true
     sources: true
     nodes: false
-    spaces: false
+    spaces: true
 
     # Resources' features
     subscription: true
