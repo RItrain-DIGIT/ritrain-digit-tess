@@ -6,6 +6,10 @@ server {
     listen 443 ssl;
     server_name ${TESS_BASE_HOST};
 
+    if ($blocked_ip) {
+        return 403;
+    }
+
     root /TeSS/public;
 
     location ^~ /system/ {
@@ -19,10 +23,16 @@ server {
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_prefer_server_ciphers off;
 
-    access_log /var/log/nginx/tess_access.log;
+    access_log /var/log/nginx/tess_access.log tess_timing;
     error_log /var/log/nginx/tess_error.log notice;
 
     location / {
+        limit_req zone=app_per_ip burst=10;
+        limit_req zone=app_global burst=60;
+        limit_req_status 429;
+        limit_conn app_inflight 30;
+        limit_conn_status 503;
+
         proxy_pass http://rails_app;
 
         proxy_set_header Host $host;
