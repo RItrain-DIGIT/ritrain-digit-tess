@@ -45,6 +45,9 @@ services:
       target: production
     image: ${PREFIX}-app
     restart: always
+    ulimits:
+      nofile:
+        soft: 4096
     healthcheck:
       test: curl --fail --silent --show-error --unix-socket /run/puma/puma.sock http://localhost/up
       interval: 5s

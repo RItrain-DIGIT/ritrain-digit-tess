@@ -27,8 +27,8 @@ server {
     error_log /var/log/nginx/tess_error.log notice;
 
     location / {
-        limit_req zone=app_per_ip burst=10;
-        limit_req zone=app_global burst=60;
+        limit_req zone=app_per_ip burst=64;
+        limit_req zone=app_global burst=1024;
         limit_req_status 429;
         limit_conn app_inflight 30;
         limit_conn_status 503;
