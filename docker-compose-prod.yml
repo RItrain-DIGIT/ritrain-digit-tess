@@ -1,7 +1,7 @@
 services:
   nginx:
     container_name: ${PREFIX}-nginx
-    image: nginx:1.31.6
+    image: nginx:1.31.11
     restart: unless-stopped
     privileged: true
     ports:
