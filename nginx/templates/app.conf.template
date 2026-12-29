@@ -1,14 +1,18 @@
 upstream rails_app {
-    server unix:/run/puma/puma.sock;
+    server ${NGINX_APP_UPSTREAM};
 }
 
 server {
     listen 443 ssl;
     server_name ${TESS_BASE_HOST};
 
+    include /etc/nginx/snippets/blocked-client-check.conf;
+
+    # Mounted in container (see docker compose)
     root /TeSS/public;
 
     location ^~ /system/ {
+        include /etc/nginx/snippets/request-limits.conf;
         expires max;
         add_header Cache-Control public;
         try_files $uri =404;
@@ -19,10 +23,12 @@ server {
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_prefer_server_ciphers off;
 
-    access_log /var/log/nginx/tess_access.log;
-    error_log /var/log/nginx/tess_error.log notice;
+    access_log /dev/stdout log_with_timing;
+    error_log /dev/stderr notice;
 
     location / {
+        include /etc/nginx/snippets/request-limits.conf;
+
         proxy_pass http://rails_app;
 
         proxy_set_header Host $host;

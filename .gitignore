@@ -37,7 +37,6 @@ coverage
 !/certbot/www/.gitkeep
 /certbot/letsencrypt/*
 !/certbot/letsencrypt/.gitkeep
-/nginx/sites-enabled/tess-ssl
 docker-volumes
 
 /config/master.key

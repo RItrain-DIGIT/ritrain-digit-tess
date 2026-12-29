@@ -1,19 +1,28 @@
 name: ${PREFIX}-dev-domain
 services:
   nginx:
-    image: nginx:1.31.6
+    image: nginx:1.31.11
     restart: unless-stopped
+    logging:
+      driver: local
+      options:
+        max-size: "50m"
+        max-file: "7"
+        compress: "true"
     ports:
       - '127.0.0.1:80:80'
       - '127.0.0.1:443:443'
     environment:
       TESS_BASE_HOST: ${TESS_BASE_HOST}
+      NGINX_APP_UPSTREAM: app:3000
     volumes:
-      - ./nginx/dev-domain.conf.template:/etc/nginx/templates/dev-domain.conf.template:ro
+      - ./nginx:/etc/nginx
+      - ./docker/nginx-entrypoint.sh:/usr/local/bin/nginx-entrypoint:ro
       - ./certbot/letsencrypt:/etc/letsencrypt:ro
       - ./public/system:/TeSS/public/system:ro
     depends_on:
       - app
+    command: ["/bin/sh", "/usr/local/bin/nginx-entrypoint"]
   app:
     build:
       context: .
