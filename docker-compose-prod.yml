@@ -13,16 +13,17 @@ services:
           - ${TESS_BASE_HOST}
     environment:
       TESS_BASE_HOST: ${TESS_BASE_HOST}
+      NGINX_APP_UPSTREAM: unix:/run/puma/puma.sock
     volumes:
       - ./nginx:/etc/nginx
-      - ./docker/nginx-certbot-entrypoint.sh:/usr/local/bin/nginx-certbot-entrypoint:ro
+      - ./docker/nginx-entrypoint.sh:/usr/local/bin/nginx-entrypoint:ro
       - ./certbot/letsencrypt:/etc/letsencrypt
       - ./certbot/www:/var/www/certbot
       - uploads:/TeSS/public/system:ro
       - puma-socket:/run/puma
     depends_on:
       - app
-    command: ["/bin/sh", "/usr/local/bin/nginx-certbot-entrypoint"]
+    command: ["/bin/sh", "/usr/local/bin/nginx-entrypoint"]
   certbot:
     container_name: ${PREFIX}-certbot
     image: certbot/certbot:v5.9.0
@@ -48,6 +49,7 @@ services:
     ulimits:
       nofile:
         soft: 4096
+        hard: 524288
     healthcheck:
       test: curl --fail --silent --show-error --unix-socket /run/puma/puma.sock http://localhost/up
       interval: 5s

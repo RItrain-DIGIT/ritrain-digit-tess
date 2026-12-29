@@ -8,12 +8,15 @@ services:
       - '127.0.0.1:443:443'
     environment:
       TESS_BASE_HOST: ${TESS_BASE_HOST}
+      NGINX_APP_UPSTREAM: app:3000
     volumes:
-      - ./nginx/dev-domain.conf.template:/etc/nginx/templates/dev-domain.conf.template:ro
+      - ./nginx:/etc/nginx
+      - ./docker/nginx-entrypoint.sh:/usr/local/bin/nginx-entrypoint:ro
       - ./certbot/letsencrypt:/etc/letsencrypt:ro
       - ./public/system:/TeSS/public/system:ro
     depends_on:
       - app
+    command: ["/bin/sh", "/usr/local/bin/nginx-entrypoint"]
   app:
     build:
       context: .

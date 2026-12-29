@@ -72,10 +72,12 @@ Start the local-domain stack:
 docker compose -f docker-compose-dev-domain.yml run --rm app bundle install
 docker compose -f docker-compose-dev-domain.yml run --rm app bundle exec rake db:setup
 docker compose -f docker-compose-dev-domain.yml run --rm app yarn install
-docker compose -f docker-compose-dev-domain.yml up -d --build
+docker compose -f docker-compose-dev-domain.yml up -d
 ```
 
 Open `https://<TESS_BASE_HOST>`. This stack uses its own Compose project and separate Adminer/Solr host ports (`8081` and `8985`) so it can run alongside standard development.
+
+Both local-domain development and production use the same Nginx startup script and TLS template. The script renders the template into the container's `/tmp/nginx-vhosts` directory when the certificate is available, and reloads Nginx when the certificate changes. Development sets `NGINX_APP_UPSTREAM` to the Rails development server over TCP and uses an existing certificate; it does not start Certbot. Production defaults to the Puma Unix socket.
 
 ### Production
 

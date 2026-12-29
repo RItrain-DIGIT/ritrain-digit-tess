@@ -11,5 +11,6 @@ User-agent: Google-Extended
 User-agent: Google-CloudVertexBot
 User-agent: Meta-ExternalAgent
 User-agent: Meta-ExternalFetcher
+USer-agent: Meta-WebIndexer
 Disallow: /materials
 Disallow: /events
