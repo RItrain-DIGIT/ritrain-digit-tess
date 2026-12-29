@@ -858,11 +858,11 @@ class StaticControllerTest < ActionController::TestCase
     assert_select 'meta[name="twitter:card"][content=?]', 'summary_large_image'
     assert_select 'meta[name="twitter:site"][content=?]', '@test_handle'
     assert_select 'meta[name="twitter:title"][content=?]', 'TeSS Test Instance'
-    assert_select 'meta[name="twitter:description"][content*=?]', "Search the portal"
+    assert_select 'meta[name="twitter:description"][content*=?]', 'Explore the registry'
 
     assert_select 'meta[property="og:url"][content=?]', 'http://test.host/'
     assert_select 'meta[property="og:title"][content=?]', 'TeSS Test Instance'
-    assert_select 'meta[property="og:description"][content*=?]', "Search the portal"
+    assert_select 'meta[property="og:description"][content*=?]', 'Explore the registry'
   end
 
   test 'includes og and twitter meta tags for space' do
