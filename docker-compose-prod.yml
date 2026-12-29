@@ -3,6 +3,12 @@ services:
     container_name: ${PREFIX}-nginx
     image: nginx:1.31.11
     restart: unless-stopped
+    logging:
+      driver: local
+      options:
+        max-size: "50m"
+        max-file: "7"
+        compress: "true"
     privileged: true
     ports:
       - '80:80'

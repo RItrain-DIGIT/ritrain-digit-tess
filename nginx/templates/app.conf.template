@@ -23,9 +23,8 @@ server {
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_prefer_server_ciphers off;
 
-    access_log /var/log/nginx/tess_access.log log_with_timing;
     access_log /dev/stdout log_with_timing;
-    error_log /var/log/nginx/tess_error.log notice;
+    error_log /dev/stderr notice;
 
     location / {
         include /etc/nginx/snippets/request-limits.conf;
