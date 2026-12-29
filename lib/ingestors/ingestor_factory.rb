@@ -16,7 +16,6 @@ module Ingestors
         Ingestors::EventRSSIngestor,
         Ingestors::MaterialRSSIngestor,
         Ingestors::YoutubeIngestor,
-        Ingestors::CdsVideosIngestor,
         Ingestors::EgiIngestor,
         Ingestors::EudatIngestor,
         Ingestors::EvitaIngestor,
