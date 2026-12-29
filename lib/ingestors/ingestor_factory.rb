@@ -63,7 +63,9 @@ module Ingestors
 
     def self.heptraining_ingestors
       [
-        Ingestors::Heptraining::GrayScottIngestor
+        Ingestors::Heptraining::GrayScottIngestor,
+        Ingestors::Heptraining::CdsVideosIngestor,
+        Ingestors::Heptraining::EpicTutorialsIngestor
       ]
     end
 
