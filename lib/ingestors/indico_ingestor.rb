@@ -226,7 +226,9 @@ module Ingestors
     def ensure_events_ics_path(uri)
       path = uri.path.to_s.chomp('/')
 
-      path = "#{path}/events.ics" unless path.end_with?('/events.ics')
+      # Indico exports single events as event.ics, everything else (categories) as events.ics
+      filename = path.match?(%r{/event/\d+\z}) ? 'event.ics' : 'events.ics'
+      path = "#{path}/#{filename}" unless path.end_with?("/#{filename}")
 
       uri.path = path
       uri.to_s

@@ -18,7 +18,7 @@ class EpicTutorialsIngestorTest < ActiveSupport::TestCase
 
     # Indico
     webmock('https://indico.bnl.gov/event/27123', 'indico/indico.html')
-    webmock('https://indico.bnl.gov/event/27123/event.ics', 'indico/event.ics')
+    webmock('https://indico.bnl.gov/event/27123/event.ics?nc=yes', 'indico/event.ics')
   end
 
   test 'config' do

@@ -9,7 +9,7 @@ class IndicoIngestorTest < ActiveSupport::TestCase
     # mock_timezone # System time zone should not affect test result
 
     webmock('https://indico.cern.ch/event/1617123/', 'indico/indico.html')
-    webmock('https://indico.cern.ch/event/1617123/events.ics?nc=yes', 'indico/event.ics')
+    webmock('https://indico.cern.ch/event/1617123/event.ics?nc=yes', 'indico/event.ics')
     webmock('https://indico.cern.ch/category/11733/', 'indico/indico.html')
     webmock('https://indico.cern.ch/export/categ/11733.ics?from=1900-01-01&to=2100-12-31&nc=yes', 'indico/events.ics')
     webmock('https://myagenda.com/event/1617123/', 'indico/indico.html')
@@ -65,10 +65,8 @@ class IndicoIngestorTest < ActiveSupport::TestCase
   test 'should convert url properly' do
     indico_url_event = 'https://indico.cern.ch/event/1588342/'
     indico_url_event_with_ics = 'https://indico.cern.ch/event/1588342/event.ics'
-    indico_url_event_with_events_ics = 'https://indico.cern.ch/event/1588342/events.ics'
     indico_url_event_with_query = 'https://indico.cern.ch/event/1588342/?somerandom=urlparams&an=otherone'
     indico_url_event_with_query_with_ics = 'https://indico.cern.ch/event/1588342/event.ics?somerandom=urlparams&an=otherone'
-    indico_url_event_with_events_ics_and_query = 'https://indico.cern.ch/event/1588342/events.ics?somerandom=urlparams&an=otherone'
     indico_url_category = 'https://indico.cern.ch/category/19377/'
     indico_url_category_with_ics = 'https://indico.cern.ch/export/categ/19377.ics?from=1900-01-01&to=2100-12-31&nc=yes'
     indico_url_category_with_query = 'https://indico.cern.ch/category/19377/?a=b&c=d'
@@ -77,8 +75,8 @@ class IndicoIngestorTest < ActiveSupport::TestCase
     url_with_query_with_ics = 'https://mywebsite.com/event/blabla/event.ics?john=doe&isstub=born'
 
     # When indico link – event
-    assert_equal indico_url_event_with_events_ics, @ingestor.send(:to_export, indico_url_event)
-    assert_equal indico_url_event_with_events_ics_and_query, @ingestor.send(:to_export, indico_url_event_with_query)
+    assert_equal indico_url_event_with_ics, @ingestor.send(:to_export, indico_url_event)
+    assert_equal indico_url_event_with_query_with_ics, @ingestor.send(:to_export, indico_url_event_with_query)
 
     # When indico link – category
     assert_equal indico_url_category_with_ics, @ingestor.send(:to_export, indico_url_category)
@@ -88,7 +86,7 @@ class IndicoIngestorTest < ActiveSupport::TestCase
     assert_equal @ingestor.send(:to_export, url_with_ics), url_with_ics # keeps same
     assert_equal @ingestor.send(:to_export, url_with_query_with_ics), url_with_query_with_ics # keeps same
 
-    # When indico link which already has the /events.ics
+    # When indico link which already has the /event.ics
     assert_equal @ingestor.send(:to_export, indico_url_event_with_ics), indico_url_event_with_ics # keeps it as-is
     assert_equal @ingestor.send(:to_export, indico_url_event_with_query_with_ics), indico_url_event_with_query_with_ics # keeps it as-is
   end
