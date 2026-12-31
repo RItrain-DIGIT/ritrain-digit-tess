@@ -4,6 +4,7 @@
 # - https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers
 # - https://developers.openai.com/api/docs/bots
 # - http://www.google.com/bot.html
+# - https://reflection.ai/legal/reflectionbot
 
 User-agent: GPTBot
 User-agent: OAI-SearchBot
@@ -11,6 +12,12 @@ User-agent: Google-Extended
 User-agent: Google-CloudVertexBot
 User-agent: Meta-ExternalAgent
 User-agent: Meta-ExternalFetcher
-USer-agent: Meta-WebIndexer
-Disallow: /materials
-Disallow: /events
+User-agent: Meta-WebIndexer
+User-agent: Reflectionbot
+Disallow: /
+
+User-agent: Baiduspider
+Allow: /$
+Allow: /about$
+Allow: /assets/
+Disallow: /
