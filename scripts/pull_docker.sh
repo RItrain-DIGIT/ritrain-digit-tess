@@ -1,7 +1,7 @@
 #!/bin/env bash
 set -e
 
-revision=$(git rev-parse HEAD)
+revision=${VERSION:-$(git rev-parse HEAD)}
 local_image_name="ritrain-app"
 private_repo_image_name="docker.onedata.org/ritrain-app"
 private_repo_image_full="$private_repo_image_name:$revision"
