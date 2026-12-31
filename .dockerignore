@@ -10,3 +10,6 @@ test/
 certbot/
 backup/
 .DS_Store
+.env
+config/tess.yml
+config/secrets.yml

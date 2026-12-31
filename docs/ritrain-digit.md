@@ -89,6 +89,20 @@ Build and start the production services:
 docker compose -f docker-compose-prod.yml up -d --build
 ```
 
+The app and Sidekiq read `config/tess.yml` and `config/secrets.yml` from host-mounted files at startup. Most configuration changes therefore only require recreating these services:
+
+```sh
+docker compose -f docker-compose-prod.yml up -d --no-build --no-deps --force-recreate app sidekiq
+```
+
+Some settings, such as the theme colours used for SVG icons, also affect assets compiled into the image. After changing these settings, rebuild the image before recreating the services:
+
+```sh
+docker compose -f docker-compose-prod.yml build --no-cache app
+```
+
+The build reads the configuration files as BuildKit secrets, so changes to their contents do not invalidate the build cache automatically. Rebuilding is not normally required for other configuration changes.
+
 Certbot requests the certificate automatically after the stack starts. Nginx serves the ACME challenge over HTTP during initial issuance, then enables HTTPS when the certificate is available. The Certbot container renews the certificate periodically, and Nginx reloads its configuration when certificate files change. Keep ports `80` and `443` reachable from the internet and back up `certbot/letsencrypt`.
 
 On the first deployment, initialize the database:

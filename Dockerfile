@@ -68,7 +68,10 @@ RUN yarn install --frozen-lockfile --non-interactive
 COPY . .
 
 # precompile assets
-RUN bundle exec rake assets:precompile
+RUN --mount=type=secret,id=tess_config,target=/code/config/tess.yml,required=true \
+    --mount=type=secret,id=secrets_config,target=/code/config/secrets.yml,required=true \
+    SECRET_KEY_BASE_DUMMY=1 bundle exec rake assets:precompile \
+    && rm -f /code/tmp/local_secret.txt
 
 
 ARG CR

@@ -50,6 +50,9 @@ services:
       context: .
       dockerfile: Dockerfile
       target: production
+      secrets:
+        - tess_config
+        - secrets_config
     image: ${PREFIX}-app
     restart: always
     ulimits:
@@ -150,6 +153,11 @@ services:
     depends_on:
       db:
         condition: service_healthy
+secrets:
+  tess_config:
+    file: ./config/tess.yml
+  secrets_config:
+    file: ./config/secrets.yml
 volumes:
   db-data:
   db-backups:

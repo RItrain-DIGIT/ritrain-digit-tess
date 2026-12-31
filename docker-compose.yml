@@ -98,6 +98,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      secrets:
+        - tess_config
+        - secrets_config
     image: ${PREFIX}-app
     volumes:
       - .:/code
@@ -126,6 +129,11 @@ services:
       POSTGRES_PASSWORD: tess-test
     volumes:
       - test-db-data:/var/lib/postgresql/data
+secrets:
+  tess_config:
+    file: ./config/tess.yml
+  secrets_config:
+    file: ./config/secrets.yml
 volumes:
   db-data:
   solr-data:
